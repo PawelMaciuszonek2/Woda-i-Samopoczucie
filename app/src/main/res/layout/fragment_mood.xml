@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#FFF8E1">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="😊 Dziennik Nastrojów"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#E65100"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- Wybierz nastrój -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Jak się czujesz?"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+
+                <Button android:id="@+id/btn_1" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="😢" android:textSize="24sp"
+                    android:backgroundTint="@android:color/transparent" android:textColor="#000" />
+                <Button android:id="@+id/btn_2" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="😕" android:textSize="24sp"
+                    android:backgroundTint="@android:color/transparent" android:textColor="#000" />
+                <Button android:id="@+id/btn_3" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="😐" android:textSize="24sp"
+                    android:backgroundTint="@android:color/transparent" android:textColor="#000" />
+                <Button android:id="@+id/btn_4" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="😊" android:textSize="24sp"
+                    android:backgroundTint="@android:color/transparent" android:textColor="#000" />
+                <Button android:id="@+id/btn_5" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="😄" android:textSize="24sp"
+                    android:backgroundTint="@android:color/transparent" android:textColor="#000" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_selected_mood"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="😊"
+                android:textSize="48sp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/et_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Notatka (opcjonalna)..."
+                android:minLines="2"
+                android:inputType="textMultiLine" />
+
+            <Button
+                android:id="@+id/btn_save_mood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Zapisz nastrój"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#FF8F00" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Historia nastrojów -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Historia"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_moods"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
